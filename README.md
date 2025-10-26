@@ -6,7 +6,7 @@ This is a Laravel project.
 
 - PHP >= 8.2
 - Composer
-- Node.js
+- Node.js >=22
 - npm
 
 ## Installation
@@ -37,7 +37,7 @@ This is a Laravel project.
    ```
 7. Build the frontend assets:
    ```bash
-   npm run build
+   npm run dev
    ```
 
 ## Running the Application
@@ -47,9 +47,3 @@ To start the development server, run the following command:
 php artisan serve
 ```
 
-## Running Tests
-
-To run the test suite, run the following command:
-```bash
-php artisan test
-```
