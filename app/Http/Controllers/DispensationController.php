@@ -14,6 +14,15 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class DispensationController extends Controller
 {
     /**
+     * Display a listing of the resource.
+     */
+    public function logs()
+    {
+        $dispensations = Dispensation::all();
+        return view('dispensations.logs', compact('dispensations'));
+    }
+
+    /**
      * Menampilkan halaman form publik untuk pengajuan dispensasi.
      *
      * @return \Illuminate\View\View

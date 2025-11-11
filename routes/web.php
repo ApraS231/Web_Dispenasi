@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DispensationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/dispensation/{dispensation}/reject', [DispensationController::class, 'reject'])
         ->middleware('check.role:wali_kelas,guru_piket')
         ->name('dispensation.reject');
+
+    // Rute Manajemen Pengguna (Hanya Admin)
+    Route::middleware(['check.role:admin'])->group(function () {
+        Route::resource('users', UserController::class);
+        Route::get('/dispensation/logs', [DispensationController::class, 'logs'])->name('dispensation.logs');
+    });
 });
 
 
