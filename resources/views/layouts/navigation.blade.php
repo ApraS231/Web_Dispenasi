@@ -16,14 +16,14 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    @if(Auth::user()->role == 'admin')
+                    @admin
                         <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.index')">
                             {{ __('User Management') }}
                         </x-nav-link>
                         <x-nav-link :href="route('dispensation.logs')" :active="request()->routeIs('dispensation.logs')">
                             {{ __('Dispensation Logs') }}
                         </x-nav-link>
-                    @endif
+                    @endadmin
                 </div>
             </div>
 

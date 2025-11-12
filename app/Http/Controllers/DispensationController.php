@@ -41,7 +41,7 @@ class DispensationController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function store(Request $request)
+    public function store(\Illuminate\Http\Request $request)
     {
         // Validasi, hilangkan 'student_whatsapp_number'
         $validatedData = $request->validate([
@@ -106,7 +106,7 @@ class DispensationController extends Controller
      * @param  \App\Models\Dispensation  $dispensation
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function approve(Dispensation $dispensation)
+    public function approve(\App\Models\Dispensation $dispensation)
     {
         $user = Auth::user();
 
@@ -148,7 +148,7 @@ class DispensationController extends Controller
      * @param  \App\Models\Dispensation  $dispensation
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function reject(Request $request, Dispensation $dispensation)
+    public function reject(\Illuminate\Http\Request $request, \App\Models\Dispensation $dispensation)
     {
         $request->validate(['rejection_reason' => 'required|string|min:10']);
         $user = Auth::user();
